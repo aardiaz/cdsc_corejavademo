@@ -11,7 +11,7 @@ public class ProductView {
 
 	public static void main(String[] args) {
 
-		add();
+		 //add();
 		//getAll();
 		//delete();
 	}
@@ -62,7 +62,7 @@ public class ProductView {
 	static void delete() {
 
 		ProductService service = new ProductServiceImpl();
-		service.deleteProduct(0);// index = 0
+		service.deleteProduct(2);// index = 0
 		// get all products after deletions
 		getAll();
 	}

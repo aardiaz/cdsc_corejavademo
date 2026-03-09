@@ -3,15 +3,18 @@ package com.serviceImpl;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.db.DB;
 import com.model.Product;
 import com.service.ProductService;
 
 public class ProductServiceImpl implements ProductService {
 
-	static List<Product> plist = new ArrayList<>();
+	// static List<Product> plist = new ArrayList<>();
 
 	@Override
 	public void addProduct(Product product) {
@@ -19,20 +22,14 @@ public class ProductServiceImpl implements ProductService {
 		// register driver
 		try {
 
-			Class.forName("com.mysql.cj.jdbc.Driver");
-			// getConnection(url,un,psw)
-			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/cdscdb", "root", "1234");
-
 			String sql = "insert into product(name,price,company)values(?,?,?)";
-			PreparedStatement pstm = con.prepareStatement(sql);
+			PreparedStatement pstm = DB.getDbCon().prepareStatement(sql);
 			pstm.setString(1, product.getName());
 			pstm.setDouble(2, product.getPrice());
 			pstm.setString(3, product.getCompany());
 
 			pstm.execute();
 			System.out.println("Product added successfully");
-
-			con.close();
 
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -43,13 +40,49 @@ public class ProductServiceImpl implements ProductService {
 	}
 
 	@Override
-	public void deleteProduct(int index) {
+	public void deleteProduct(int id) {
 
-		plist.remove(index);
+		try {
+			// delete sql
+			String sql = "delete from product where id= " + id;
+			Statement stm = DB.getDbCon().createStatement();
+
+			stm.execute(sql);
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		// plist.remove(id);
 	}
 
 	@Override
 	public List<Product> getAllProducts() {
+
+		List<Product> plist = new ArrayList<>();
+
+		try {
+
+			// delete sql
+			String sql = "select * from product";
+			Statement stm = DB.getDbCon().createStatement();
+
+			ResultSet rs = stm.executeQuery(sql);
+			while (rs.next()) {
+
+				Product p = new Product();
+
+				p.setId(rs.getInt("id"));
+				p.setName(rs.getString("name"));
+				p.setPrice(rs.getDouble("price"));
+				p.setCompany(rs.getString("company"));
+
+				plist.add(p);
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 
 		return plist;
 	}
