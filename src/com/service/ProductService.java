@@ -11,4 +11,10 @@ public interface ProductService {
 	void deleteProduct(int id);
 
 	List<Product> getAllProducts();
+
+	void updateProduct(Product pd);
+
+	List<Product> searchProduct(String sdata);
+
+	Product getProductById(int id);
 }
